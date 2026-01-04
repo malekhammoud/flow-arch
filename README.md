@@ -1,116 +1,53 @@
-# ALCI PURE ARCH
+# Flow Arch
 
-This iso attempts to be the purest of Arch Linxu installations.
+Flow Arch is a custom Arch Linux ISO configuration featuring the Calamares installer and a Hyprland desktop environment.
 
-# Arch Linux Calamares Installer or ALCI
+## Overview
+This project provides the configuration and scripts necessary to build a live Arch Linux ISO with a polished, pre-configured environment.
 
-Use the correct version of Archiso to build the iso.
+## Features
+- **Base System:** Arch Linux (Pure)
+- **Installer:** Calamares for easy installation
+- **Desktop Environment:** Hyprland (Wayland compositor)
+- **Configuration:** Includes custom dotfiles and scripts for a ready-to-use experience
 
-**Read the archiso.md.**
+## Building the ISO
 
-Download the content of the github with (use the terminal)
+### Prerequisites
+To build this ISO, you need an Arch Linux system (or Arch-based derivative) with the `archiso` package installed.
 
-`git clone https://github.com/arch-linux-calamares-installer/alci-iso-pure`
+```bash
+sudo pacman -S archiso
+```
 
-# Pacman.conf in archiso folder
+### Build Instructions
 
-Only the archiso/pacman.conf will be used to download your packages.
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/your-username/flow-arch.git
+   cd flow-arch
+   ```
 
+2. **Navigate to the archiso directory:**
+   ```bash
+   cd archiso
+   ```
 
-# Pacman.conf in archiso/airootfs/etc/
+3. **Run the build script:**
+   ```bash
+   sudo ./build.sh
+   ```
+   *Note: The build process requires root privileges to create the filesystem and package artifacts.*
 
-This will be your future system. 
-Include the repositories you want.
-It will not be used to build the iso.
+4. **Locate the ISO:**
+   Once the build completes, the ISO file will be available in the `out/` directory:
+   ```
+   archiso/out/flow-arch-YYYY.MM.DD-x86_64.iso
+   ```
 
+## Usage
+- **Live Boot:** Flash the ISO to a USB drive using a tool like Etcher or `dd`, then boot from it.
+- **Testing:** You can test the ISO in a virtual machine (e.g., QEMU/KVM, VirtualBox).
 
-# Archiso/packages.x86_64
-
-Only the archiso/packages.x86-64 files will be used.
-
-Add more packages at the bottom of the file
-
-
-# Build process
-
-
-Use the scripts from this folder:
-
-<b>installation-scripts</b>
-
-Use script 30 and it will clean your pacman cache and redownload every package it needs.
-
-Use script 40 to use your current pacman cache - it will only download what is needed.
-
-You will find the iso in this folder:
-
- ~/Alci-Iso-Pure-Out
-
-Burn it with etcher or other tools and use it.
-
-
-
-
-# Tip
-
-Sometimes a "proc" folder stays mounted.
-
-Unmount it with this
-
-sudo umount /home/{username}/...  use the TAB
-
-
-
-# Tip
-
-Run into issues - remove all packages manually with
-
-`sudo pacman -Scc`
-
-and ensure they are all gone.
-
-
-# Tip
-
-When testing out the ALCI in virtualbox, you can use the alias 
-evb to enable and start virtualbox. As a result you can use your full resolution.
-
-
-
-# Tip
-
-When using gdm as display manager remember to delete the file /archiso/airootfs/etc/motd from your system. That files comes originally from Arch Linux.
-To avoid waiting for every login and this nice look.
-https://imgur.com/a/EvCN4pm
-
-
-
----
-
-## 💛 A Grateful Farewell from the ArcoLinux Team
-
-After many years of building, sharing, and learning together, the **ArcoLinux project is winding down**.
-
-Although no new updates or packages will be released, we are proud of the knowledge, tools, and community that have grown around ArcoLinux.
-
-### What's Staying Online ✅
-
-- 🌐 **Websites** will remain accessible for several years
-- 🎥 **YouTube videos** will stay online and continue to serve as tutorials
-- 📦 **GitHub repositories** like this one will remain available as long as GitHub's free hosting allows
-
-### Keep Using and Updating Your System 🛠️
-
-ArcoLinux was always built on **Arch Linux**, which is a **rolling release**.  
-This means your system can still be installed and updated using standard Arch tools and knowledge.
-
-### Read More
-
-🔗 [A Farewell to the ArcoLinux University](https://www.arcolinux.info/a-farewell-to-the-arcolinux-university/)
-
----
-
-**Thank you for being part of this journey.**  
-Your curiosity, passion, and support made ArcoLinux what it was.
-
-— *The ArcoLinux Team*
+## Credits
+This project is built upon the foundations of the Arch Linux Calamares Installer (ALCI).

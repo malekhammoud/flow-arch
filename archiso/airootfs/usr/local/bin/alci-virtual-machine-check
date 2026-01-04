@@ -16,7 +16,7 @@
 ###############################################################################
 
 echo "###########################################"
-echo "Start ALCI virtual machine check"
+echo "Start Flow Arch virtual machine check"
 echo "###########################################"
 
 result=$(systemd-detect-virt)
@@ -187,5 +187,5 @@ if [ $result = "none" ];
 fi
 
 echo "########################################"
-echo "End ALCI virtual machine check"
+echo "End Flow Arch virtual machine check"
 echo "########################################"

@@ -6,9 +6,9 @@
 [[ $- != *i* ]] && return
 
 alias ls='ls --color=auto'
+alias grep='grep --color=auto'
 PS1='[\u@\h \W]\$ '
 
-########
-#ALCI
-########
-alias evb='sudo systemctl enable --now vboxservice.service'
+# Hijack shutdown commands to show feedback prompt
+alias shutdown='~/.config/hypr/scripts/shutdown_script.py'
+alias poweroff='~/.config/hypr/scripts/shutdown_script.py'
